@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Cadastro de Atleta – MEC</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;max-width:860px;margin:20px auto;padding:18px;}
+    h1{color:#0b5394;}
+    label{display:block;margin-top:12px;font-weight:600;}
+    input[type="text"], input[type="date"], input[type="tel"], textarea, select{
+      width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;margin-top:6px;
+    }
+    .row{display:flex;gap:12px;}
+    .col{flex:1;}
+    .small{max-width:220px;}
+    .section{border:1px solid #e2e2e2;padding:14px;border-radius:10px;margin-top:16px;background:#fafafa;}
+    button{background:#0b5394;color:#fff;padding:10px 16px;border:none;border-radius:8px;margin-top:14px;cursor:pointer;}
+    .note{font-size:0.9rem;color:#555;margin-top:6px;}
+    .center{text-align:center;}
+    .required{color:#c00;margin-left:6px;font-weight:700;}
+    footer{margin-top:18px;font-size:0.9rem;color:#666;}
+    .file-help{font-size:0.85rem;color:#666;margin-top:4px;}
+  </style>
+</head>
+<body>
+  <h1>Cadastro de Atleta – MEC</h1>
+  <p>Prezado responsável, preencha o formulário abaixo e envie os documentos. O processo leva menos de 3 minutos.</p>
+
+  <form id="mecForm">
+    <div class="section">
+      <h3>Dados do Atleta</h3>
+      <label>Nome completo do atleta <span class="required">*</span>
+        <input type="text" name="atleta_nome" required>
+      </label>
+
+      <div class="row">
+        <div class="col">
+          <label>Data de nascimento <span class="required">*</span>
+            <input type="date" name="atleta_nasc" required>
+          </label>
+        </div>
+        <div class="col small">
+          <label>Categoria <span class="required">*</span>
+            <select name="categoria" required>
+              <option value="">-- selecione --</option>
+              <option>Sub-08</option>
+              <option>Sub-10</option>
+              <option>Sub-12</option>
+              <option>Sub-13</option>
+              <option>Sub-15</option>
+              <option>Sub-17</option>
+              <option>Feminino</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <label>Endereço
+        <textarea name="endereco" rows="2"></textarea>
+      </label>
+
+      <div class="row">
+        <div class="col">
+          <label>Escola onde estuda
+            <input type="text" name="escola">
+          </label>
+        </div>
+        <div class="col">
+          <label>Telefone do atleta (se tiver)
+            <input type="tel" name="tel_atleta">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Dados do Responsável</h3>
+      <label>Nome completo do responsável <span class="required">*</span>
+        <input type="text" name="resp_nome" required>
+      </label>
+
+      <div class="row">
+        <div class="col small">
+          <label>Grau de parentesco
+            <select name="parentesco">
+              <option>Pai</option>
+              <option>Mãe</option>
+              <option>Avó/Avô</option>
+              <option>Tio/Tia</option>
+              <option>Outro</option>
+            </select>
+          </label>
+        </div>
+        <div class="col">
+          <label>Telefone principal (WhatsApp) <span class="required">*</span>
+            <input type="tel" name="tel_resp" required>
+          </label>
+        </div>
+      </div>
+
+      <label>Telefone adicional
+        <input type="tel" name="tel_add">
+      </label>
+    </div>
+
+    <div class="section">
+      <h3>Documentos (faça upload das fotos ou PDFs) <span class="required">*</span></h3>
+      <label>RG ou Certidão do atleta <input type="file" name="rg_atleta" accept="image/*,application/pdf" required></label>
+      <label>RG do responsável <input type="file" name="rg_resp" accept="image/*,application/pdf" required></label>
+      <label>Comprovante de residência <input type="file" name="comprovante" accept="image/*,application/pdf" required></label>
+      <label>Foto 3x4 do atleta <input type="file" name="foto_3x4" accept="image/*" required></label>
+      <label>Declaração escolar <input type="file" name="declaracao" accept="image/*,application/pdf" required></label>
+      <label>Atestado médico (opcional) <input type="file" name="atestado" accept="image/*,application/pdf"></label>
+      <p class="file-help">Sugestão: tire fotos nítidas com boa iluminação. Aceitamos JPG, PNG e PDF.</p>
+    </div>
+
+    <div class="section">
+      <h3>Autorizações</h3>
+      <label><input type="checkbox" name="aut_cadastro" value="sim" required> Autorizo o MEC a utilizar estes dados para fins cadastrais e esportivos. <span class="required">*</span></label>
+      <label><input type="checkbox" name="aut_fotos" value="sim" required> Autorizo o uso de fotos e vídeos do atleta em treinos, jogos e eventos. <span class="required">*</span></label>
+    </div>
+
+    <div class="center">
+      <button type="submit">Enviar cadastro</button>
+    </div>
+
+    <div id="result" class="note"></div>
+  </form>
+
+  <footer>
+    <strong>MEC</strong> — Contato: (coloque o telefone do MEC no cabeçalho se desejar)
+  </footer>
+
+<script>
+function fileToDataURL(file){
+  return new Promise((res, rej) => {
+    if(!file){res(null);return;}
+    const reader = new FileReader();
+    reader.onload = () => res({name:file.name, type:file.type, size:file.size, data:reader.result});
+    reader.onerror = () => rej('erro leitura arquivo');
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById('mecForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const f = e.target;
+  const fd = new FormData(f);
+
+  // build object
+  const out = {};
+  for (const pair of fd.entries()){
+    const name = pair[0];
+    const val = pair[1];
+    // handle files separately
+    if (val instanceof File){
+      // will fill later
+      out[name] = val;
+    } else {
+      out[name] = val;
+    }
+  }
+
+  // convert files
+  const fileFields = ['rg_atleta','rg_resp','comprovante','foto_3x4','declaracao','atestado'];
+  for (const key of fileFields){
+    const fileInput = f.querySelector('[name="'+key+'"]');
+    if (fileInput && fileInput.files && fileInput.files[0]){
+      try{
+        out[key] = await fileToDataURL(fileInput.files[0]);
+      }catch(err){
+        console.error(err);
+        out[key] = null;
+      }
+    } else {
+      out[key] = null;
+    }
+  }
+
+  // add timestamp and form version
+  out._submitted_at = new Date().toISOString();
+  out._form = "Cadastro de Atleta – MEC (HTML)";
+
+  // generate filename
+  const atleta = out.atleta_nome ? out.atleta_nome.replace(/\s+/g,'_') : 'sem_nome';
+  const filename = `mec_cadastro_${atleta}_${Date.now()}.json`;
+
+  // create blob and trigger download
+  const blob = new Blob([JSON.stringify(out, null, 2)], {type:'application/json;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+
+  const result = document.getElementById('result');
+  result.innerHTML = 'Cadastro processado com sucesso! Um arquivo JSON com os dados foi baixado automaticamente. Guarde-o e envie para o gestor (ou faça upload para o Drive).';
+
+  // clear form optionally
+  // f.reset();
+});
+</script>
+</body>
+</html>
