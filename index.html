@@ -378,6 +378,8 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
       <div class="lg"><img src="logos/forcekargo.jpg" alt="Force Kargo Transportes de Cargas"></div>
       <div class="lg"><img src="logos/tecnoradio.jpg" alt="Tecnorádio"></div>
       <div class="lg"><img src="logos/victrix.jpg" alt="Victrix Consultoria Tributária"></div>
+      <div class="lg"><img src="logos/marinariobello.jpg" alt="Marina Rio Bello"></div>
+      <div class="lg"><img src="logos/sjsports.jpg" alt="SJ Sports"></div>
     </div></div>
     <div class="tier"><h3>Apoio</h3><div class="logos"><div class="lg"><img src="logos/arena-premium.jpg" alt="Arena Premium"></div><div class="lg"><img src="logos/lei-incentivo.jpg" alt="Lei de Incentivo ao Esporte"></div></div></div>
   </div>
@@ -435,7 +437,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
    {img:'fotos/news-taca.jpg',tag:'Taça Brasil · Nov 2026',t:'Geração 2014 entre as oito melhores do Brasil',r:'Na primeira Taça Brasil Sub-12, em Chapecó–SC, o MEC chegou às quartas de final.',
     b:['A geração 2014 do MEC viveu em novembro de 2026 a sua primeira Taça Brasil de Futsal Sub-12, disputada em Chapecó, Santa Catarina.','Enfrentando equipes de todo o país, os meninos de Manaus avançaram até as quartas de final e terminaram entre as oito melhores equipes do Brasil, uma campanha histórica para o futebol de base do clube.','O próximo objetivo já está traçado: voltar à competição na Taça Brasil Sub-13 e ir ainda mais longe.']},
    {img:'fotos/news-lei.jpg',tag:'Lei de Incentivo · 2027',t:'MEC contemplado na Lei de Incentivo ao Esporte',r:'Projeto aprovado para 2027, com a Honda como nova parceira do clube.',
-    b:['O MEC foi contemplado pela Lei de Incentivo ao Esporte para 2027. O projeto vai ampliar o atendimento e dar mais estrutura aos atletas da base.','A Honda chega como nova parceira, somando-se a Eucatur, Force Kargo, Tecnorádio e Victrix, que já apoiam o clube.','Empresas que quiserem apoiar o esporte em Manaus podem destinar parte do imposto de renda ao projeto. Fale com o MEC pelo WhatsApp (92) 99380-4906.']}
+    b:['O MEC foi contemplado pela Lei de Incentivo ao Esporte para 2027. O projeto vai ampliar o atendimento e dar mais estrutura aos atletas da base.','A Honda chega como nova parceira, somando-se a Eucatur, Force Kargo, Tecnorádio, Victrix, Marina Rio Bello e SJ Sports, que já apoiam o clube.','Empresas que quiserem apoiar o esporte em Manaus podem destinar parte do imposto de renda ao projeto. Fale com o MEC pelo WhatsApp (92) 99380-4906.']}
   ];
   const track=document.getElementById('track'),dots=document.getElementById('dots'),modal=document.getElementById('modal'),mbody=document.getElementById('mbody'),bar=document.getElementById('bar');
   track.innerHTML=NEWS.map((n,i)=>`<article class="slide${i?'':' on'}" data-i="${i}"><div class="tx"><span class="badge" style="align-self:flex-start">${n.tag}</span><h2>${n.t}</h2><p>${n.r}</p><button class="btn b-y more" data-i="${i}">Ler notícia</button></div><div class="im"><img src="${n.img}" alt="${n.t}" ${i?'loading="lazy"':''}></div></article>`).join('');
