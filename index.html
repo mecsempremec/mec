@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEC Futebol Clube</title>
+<link rel="icon" href="escudo-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: instituição esportiva séria e calorosa, para famílias, parceiros e patrocinadores
+   IDEA: site institucional de clube formador, organizado como o de uma associação (projetos, transparência, parceiros)
+   PICTURE: cena do campo à noite com menino de amarelo chutando a bola rumo ao gol
+   COLOUR and TYPE: verde-gramado profundo dominante, amarelo camisa, rosa das Brabas só no card delas; Barlow Condensed + Barlow
+   LAYOUT: menu com "Apoie", hero, percurso, pilares, projetos, notícias, transparência, parceiros, chamada, rodapé */
+:root{color-scheme:light dark;--y:#f5b800;--g:#0f2560;--g2:#1d3f94;--r:#c4161c;--pk:#ff4f9a;--bg:light-dark(#fffdf5,#08122e);--ink:light-dark(#0c1631,#f3f1e6);--soft:light-dark(#4f5a72,#b5c0dc);--card:light-dark(#ffffff,#0f1d45);--line:light-dark(#e9e3c9,#22346b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(32px,5vw,50px)}h3{font-size:24px}em{font-style:italic;color:var(--y)}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+.band{padding:clamp(44px,6vw,96px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:8px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:17px;transition:transform .15s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.b-y{background:var(--y);color:#0c1631}.b-g{background:var(--g);color:#fff}.b-o{border:2px solid currentColor}
+.note{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--g);color:#fff;border-bottom:4px solid var(--y)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Barlow Condensed";font-weight:800;font-size:24px;margin-right:auto}
+.logo img{width:40px;height:auto;flex:none}
+.top nav{display:flex;gap:2px}
+.top nav a{padding:10px 12px;text-decoration:none;font-weight:600;font-size:15px;border-radius:8px}
+.top nav a:hover{background:rgba(255,255,255,.12)}
+.menu{display:none;background:none;border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;width:46px;height:46px;font-size:22px;cursor:pointer}
+@media(max-width:900px){.menu{display:block}.top nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--g);flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:4px solid var(--y)}.top.open nav{display:flex}.top .give{display:none}}
+</style>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="MEC Futebol Clube, início">
+      <img src="escudo-96.png" alt="" width="40" height="52">
+      MEC
+    </a>
+    <nav aria-label="Menu principal">
+      <a href="#sobre">História</a><a href="#categorias">Categorias</a><a href="#elenco">Elenco</a><a href="#comissao">Professores</a><a href="#projetos">Projetos</a><a href="#noticias">Notícias</a><a href="#galeria">Galeria</a><a href="#transparencia">Transparência</a><a href="#parceiros">Parceiros</a>
+    </nav>
+    <a class="btn b-y give" href="#apoie">Apoie o MEC</a>
+    <button class="menu" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<style>
+.slider{position:relative;background:var(--g);color:#fff;overflow:hidden;--h:clamp(380px,42vw,520px)}
+.track{position:relative;height:var(--h)}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) var(--h);opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s;cursor:pointer}
+.slide.on{opacity:1;visibility:visible}
+.slide .tx{padding:clamp(28px,5vw,64px) max(5vw,16px) 84px;display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative;z-index:1}
+.slide .tx h2{font-size:clamp(28px,4vw,50px);margin:0}
+.slide .tx p{margin:0;color:#dbe2f3;max-width:46ch}
+.slide .im{position:relative;overflow:hidden;background:#081739;height:100%;width:100%}
+.slide .im img{width:100%;height:100%;object-fit:cover;display:block}
+.slide .more{align-self:flex-start;margin-top:6px}
+.bar{position:absolute;left:0;bottom:0;height:5px;background:var(--y);width:0}
+.bar.run{animation:fill 6s linear forwards}@keyframes fill{to{width:100%}}
+.sctl{position:absolute;left:max(5vw,16px);bottom:20px;display:flex;gap:10px;align-items:center;z-index:2}
+.dots{display:flex;gap:6px}.dots button{width:12px;height:12px;border-radius:50%;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0;transition:width .3s}
+.dots button[aria-current=true]{background:var(--y);width:28px;border-radius:6px}
+.arw{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(8,23,57,.6);color:#fff;font-size:20px;cursor:pointer}
+@media(max-width:760px){.track{height:calc(100vw + 330px)}.slide .tx h2{font-size:26px}.slide .tx p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.sctl{top:calc(100vw - 58px);bottom:auto;left:auto;right:12px;background:rgba(8,23,57,.55);padding:4px;border-radius:999px}.slide{grid-template-columns:1fr;grid-template-rows:100vw 1fr}.slide .im{order:-1;width:100%;height:100%}.slide .tx{padding:20px 18px 28px;justify-content:flex-start}}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,12,30,.75);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:var(--bg);color:var(--ink);border-radius:20px;max-width:760px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.mbox .mimg{width:100%;aspect-ratio:1/1;max-height:520px;object-fit:cover;display:block;border-radius:20px 20px 0 0}.mbox .mx2{width:100%;border-radius:14px;margin:6px 0 18px;display:block}
+.mbox .mc{padding:22px 26px 28px}.mbox h2{font-size:clamp(28px,4vw,40px)}
+.mbox .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--y);color:#0c1631;font-size:22px;font-weight:800;cursor:pointer}
+</style>
+<section class="slider" aria-label="Notícias em destaque">
+  <div class="track" id="track"></div><div class="bar" id="bar"></div>
+  <div class="sctl"><button class="arw" id="prev" aria-label="Notícia anterior">‹</button><div class="dots" id="dots"></div><button class="arw" id="next" aria-label="Próxima notícia">›</button></div>
+</section>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox"><button class="x" id="mx" aria-label="Fechar">×</button><div id="mbody"></div></div></div>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 80% 20%,var(--g2),var(--g) 60%);color:#fff;padding-bottom:0;border-bottom:clamp(18px,3vw,34px) solid var(--y);box-shadow:inset 0 -1px 0 var(--y)}
+.crest{width:clamp(96px,12vw,140px);height:auto;display:block;margin-bottom:18px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,7vw,86px);margin-bottom:.3em}
+.hero .sub{font-size:19px;color:#dbe2f3}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 clamp(24px,4vw,56px)}
+.heroph{margin:0 0 clamp(24px,4vw,56px);align-self:center;border-radius:28px;overflow:hidden;border:6px solid var(--y);box-shadow:0 24px 50px rgba(0,0,0,.35);transform:rotate(1.5deg)}
+.heroph img{display:block;width:100%;height:auto;aspect-ratio:1300/1163;object-fit:cover}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.ball{animation:kick 3.2s ease-in-out infinite}
+@keyframes kick{0%,15%{transform:translate(0,0) rotate(0)}55%{transform:translate(150px,-120px) rotate(320deg)}100%{transform:translate(0,0)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.heroph{transform:none;max-width:560px;width:100%;margin:0 auto 28px}}
+</style>
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <img class="crest" src="escudo.png" alt="Escudo do MEC" width="140" height="201">
+      <h1>Cada menino em campo é uma <em>vida em formação.</em></h1>
+      <p class="sub">Manaus Esporte em Cristo usa o futebol para formar atletas e cidadãos em Manaus, com técnica, disciplina e fé. MEC sempre MEC.</p>
+      <div class="acts">
+        <a class="btn b-y" href="#projetos">Conheça os projetos</a>
+        <a class="btn b-o" href="#sobre">O que move o MEC</a>
+      </div>
+    </div>
+    <figure class="heroph"><img src="fotos/hero.jpg" alt="Atleta do MEC de uniforme amarelo conduzindo a bola" width="1300" height="1163"></figure>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.pillars{display:grid;gap:14px;counter-reset:p}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px 20px 78px;position:relative}
+.pill::before{counter-increment:p;content:counter(p);position:absolute;left:20px;top:18px;width:42px;height:42px;border-radius:50%;background:var(--y);color:#0c1631;font:800 22px/42px "Barlow Condensed";text-align:center}
+.pill h3{margin:0 0 4px;font-size:22px}.pill p{margin:0;color:var(--soft)}
+.founder{grid-column:1/-1;margin:8px 0 0;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end;background:var(--g);color:#fff;border-radius:24px;overflow:hidden;border-bottom:8px solid var(--y)}
+.founder img{width:100%;height:100%;max-height:520px;object-fit:cover;object-position:center 20%;display:block}
+.founder figcaption{padding:28px 28px 32px 0}
+.founder b{display:block;font:800 clamp(32px,4.5vw,48px)/1.05 "Barlow Condensed";color:var(--y)}
+.founder span{display:block;margin-top:8px;font-size:18px;color:#dbe2f3;max-width:40ch}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.founder{grid-template-columns:1fr}.founder figcaption{padding:0 22px 26px}.founder img{max-height:440px}}
+</style>
+<section class="band about" id="sobre">
+  <div class="wrap">
+    <div>
+      <div class="lead">Sobre o MEC</div>
+      <h2>Garra, determinação e fé desde 2011</h2>
+      <p>O Manaus Esporte em Cristo — o MEC — foi fundado em 1º de agosto de 2011 por José Batista de Souza e seu filho, Renato Palheta de Souza. Começou como equipe amadora e, em 2020, tornou-se empresa. Toda a sua trajetória foi construída no Núcleo 16, no Novo Aleixo, zona Norte de Manaus.</p>
+      <p>Mais que um clube, o MEC é uma jornada erguida sobre humildade e força, sempre com Deus no comando. Suas cores oficiais são o amarelo, o azul e o vermelho, e seu mascote é a águia: ágil, de visão longa e forte para superar obstáculos e voar cada vez mais alto.</p>
+    </div>
+    <div class="pillars">
+      <div class="pill"><h3>Formação humana</h3><p>Educação, valores humanos e exercício da cidadania.</p></div>
+      <div class="pill"><h3>Qualidade de vida</h3><p>Apoio de saúde, fisioterapia, nutrição e acompanhamento para um desenvolvimento saudável.</p></div>
+      <div class="pill"><h3>Esporte</h3><p>Aprimoramento técnico e científico do futebol, da base à competição.</p></div>
+    </div>
+    <figure class="founder">
+      <img src="fotos/jose-batista.jpg" alt="José Batista de Souza, fundador do MEC, mordendo uma medalha de campeão" width="900" height="1200">
+      <figcaption><b>José Batista de Souza</b><span>Fundou o MEC em 1º de agosto de 2011, junto com o filho, Renato. Garra, humildade e fé: o espírito do clube começa com ele.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.hist{background:var(--card);border-block:1px solid var(--line)}
+.tl{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0;border-left:4px solid var(--y);margin-left:10px}
+.tl li{position:relative;padding:0 0 26px 30px}
+.tl li::before{content:"";position:absolute;left:-13px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--y);border:4px solid var(--card)}
+.tl b{font:800 26px/1.1 "Barlow Condensed";display:block}
+.tl p{margin:4px 0 0;color:var(--soft)}
+.tl .blank b{color:var(--soft)}
+</style>
+<section class="band hist" id="historia">
+  <div class="wrap">
+    <div class="lead">Nossa história</div>
+    <h2>Do Núcleo 16 para o Brasil</h2>
+    <ol class="tl">
+      <li><b>2011 · Fundação</b><p>Em 1º de agosto, José Batista de Souza e Renato Palheta de Souza fundam o MEC em Manaus.</p></li>
+      <li><b>2013 · Alto nível</b><p>Primeira participação em competição de alto nível, na Copa Amadeu Teixeira.</p></li>
+      <li><b>2018 · Primeiro título</b><p>Primeiro título de expressão: UEEFA Cup, categoria Sub-15.</p></li>
+      <li><b>2020 · Clube-empresa</b><p>O MEC deixa de ser equipe amadora e se torna empresa.</p></li>
+      <li><b>2021 · Dois títulos</b><p>Campeão da Iberleague Amazonas Sub-14 e bicampeão da UEEFA League Sub-15.</p></li>
+      <li><b>2022 · Federação</b><p>Primeira participação em competição da Federação Amazonense de Futebol (FAF).</p></li>
+      <li><b>2023 · Oito conquistas</b><p>Final inédita na FAF, campeão da Série Prata da Iberleague Amazonas (Sub-10 e Sub-12), da Copa Rei Falcão e da Copa Carlos Barbosa (Sub-10) e da Copa União.</p></li>
+      <li><b>2024 · Sete conquistas</b><p>Final inédita na FAFS, campeão da Série Ouro da Iberleague Amazonas Sub-10, bicampeão da Copa Carlos Barbosa e campeão da Taça Amazonas FF7SAM.</p></li>
+      <li><b>2026 · Taça Brasil</b><p>A geração 2014 disputa sua primeira Taça Brasil Sub-12, em Chapecó–SC, e chega às quartas de final.</p></li>
+      <li><b>2027 · Lei de Incentivo ao Esporte</b><p>Projeto contemplado, com a Honda como nova parceira.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.cats .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:26px}
+.cat{border-radius:20px;padding:22px;background:var(--g);color:#fff}
+.cat b{display:block;font:800 44px/1 "Barlow Condensed";color:var(--y)}
+.cat span{display:block;font-weight:600;margin-top:6px}
+.cat small{display:block;color:#c9d3ee;margin-top:6px;font-size:15px}
+.cat.f{background:linear-gradient(135deg,var(--pk) 0 70%,var(--y) 70%)}.cat.f b{color:#fff}.cat.f small{color:#fff}
+.cat.x{background:none;border:2px dashed var(--line);color:var(--soft)}.cat.x b{color:var(--soft)}.cat.x small{color:var(--soft)}
+</style>
+<section class="band cats" id="categorias">
+  <div class="wrap">
+    <div class="lead">Categorias</div>
+    <h2>Oito gerações e As Brabas</h2>
+    <div class="row" id="catRow"></div>
+    <p class="note" style="margin-top:14px">A categoria (Sub) de cada geração é calculada pelo ano da temporada.</p>
+  </div>
+</section>
+
+<style>
+.squad{background:var(--card);border-block:1px solid var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.tabs button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:none;color:var(--ink);font:600 16px Barlow;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--y);border-color:var(--y);color:#0c1631}
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.pl{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.pl .ph{aspect-ratio:4/5;display:grid;place-items:center;background:#fff;border-bottom:4px solid var(--y)}
+.pl .ph svg{width:56%}
+.pl .ph img{width:100%;height:100%;object-fit:cover;background:#fff}
+.empty{grid-column:1/-1;color:var(--soft);padding:24px 0;margin:0}
+.pl.fem .ph{background:linear-gradient(160deg,var(--pk),#c42a6e)}
+.pl .in{padding:10px 12px 14px}.pl b{display:block;font:800 20px "Barlow Condensed"}.pl span{font-size:14px;color:var(--soft)}
+</style>
+<section class="band squad" id="elenco">
+  <div class="wrap">
+    <div class="lead">Elenco</div>
+    <h2>Quem veste a camisa</h2>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="players" id="players"></div>
+    <p class="note" style="margin-top:14px">Atletas inscritos pelo MEC na CBFS. Toque numa geração para ver o elenco.</p>
+  </div>
+</section>
+
+<style>
+.staff .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:26px}
+.st{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.st .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 40%}
+.st .av{overflow:hidden;width:72px;height:72px;border-radius:50%;background:var(--y);display:grid;place-items:center;font:800 26px "Barlow Condensed";color:#0f2560}
+.st b{display:block;font:800 21px "Barlow Condensed"}.st span{color:var(--soft);font-size:15px}
+</style>
+<section class="band staff" id="comissao">
+  <div class="wrap">
+    <div class="lead">Comissão técnica</div>
+    <h2>Os professores do MEC</h2>
+    <div class="row">
+      <div class="st"><div class="av">R</div><div><b>Renato Palheta de Souza</b><span>Presidente e cofundador</span></div></div>
+      <div class="st"><div class="av"><img src="fotos/jose-batista-av.jpg" alt="José Batista de Souza"></div><div><b>José Batista de Souza</b><span>Cofundador</span></div></div>
+      <div class="st"><div class="av">?</div><div><b>Nome do professor</b><span>Técnico · categoria (a preencher)</span></div></div>
+      <div class="st"><div class="av">?</div><div><b>Nome do professor</b><span>Auxiliar / preparador (a preencher)</span></div></div>
+      <div class="st"><div class="av">?</div><div><b>Nome da professora</b><span>Técnica · As Brabas (a preencher)</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.proj{background:var(--g);color:#fff}
+.proj .lead{color:#b9c6e8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.pc{border-radius:22px;padding:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column}
+.pc .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pc .meta span{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.14)}
+.pc p{color:#dbe2f3;flex:1}
+.pcimg{width:100%;height:260px;object-fit:cover;object-position:center 15%;border-radius:14px;margin-bottom:16px}
+.pc a{font-weight:600;text-decoration:none;color:var(--y)}
+.pc.y{background:var(--y);color:#0c1631;border-color:var(--y)}.pc.y p{color:#26304d}.pc.y a{color:#0f2560}.pc.y .meta span{background:rgba(11,58,41,.12)}
+.pc.pk{background:linear-gradient(135deg,var(--pk) 0 62%,var(--y) 62%);border-color:var(--pk)}.pc.pk p{color:#fff}.pc.pk a{color:#fff}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="band proj" id="projetos">
+  <div class="wrap">
+    <div class="lead">Projetos</div>
+    <h2>Onde o MEC está em campo</h2>
+    <div class="grid">
+      <article class="pc y"><div class="meta"><span>Base masculina</span><span>Futebol e futsal</span></div><h3>Categorias de base MEC</h3><p>Os meninos de amarelo treinam e competem em torneios locais e nacionais. A geração 2014 já chegou às quartas de final da Taça Brasil.</p><a href="#noticias">Ver conquistas →</a></article>
+      <article class="pc pk"><img class="pcimg" src="fotos/brabas.jpg" alt="Atleta das Brabas do MEC com uniforme rosa e amarelo" loading="lazy"><div class="meta"><span>Feminino</span></div><h3>As Brabas do MEC</h3><p>O time feminino do MEC, de rosa e amarelo, abrindo espaço para meninas no futebol de Manaus.</p><a href="https://wa.me/5592993804906?text=Ol%C3%A1!%20Quero%20saber%20sobre%20As%20Brabas%20do%20MEC." target="_blank" rel="noopener">Quero jogar →</a></article>
+      <article class="pc"><div class="meta"><span>Escolinha</span><span>Parceria Arena Premium</span></div><h3>MEC Academy</h3><p>Escolinha de futebol na Arena Premium, Av. Nathan Xavier, 825 — Novo Aleixo. Aprendizado com qualidade num ambiente seguro e acolhedor.</p><a href="https://wa.me/5592993804906?text=Ol%C3%A1!%20Quero%20inscrever%20meu%20filho%20na%20MEC%20Academy." target="_blank" rel="noopener">Inscrições →</a></article>
+      <article class="pc"><div class="meta"><span>Lei de Incentivo ao Esporte</span><span>2027</span></div><h3>Projeto incentivado MEC 2027</h3><p>Projeto contemplado pela Lei de Incentivo ao Esporte para 2027, com apoio da Honda, para ampliar o atendimento e a estrutura dos atletas.</p><a href="#parceiros">Ver parceiros →</a></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin-top:26px;background:var(--g);color:#fff;border-radius:24px;overflow:hidden;border-bottom:8px solid var(--y)}
+.feat img{width:100%;height:100%;max-height:520px;object-fit:cover;object-position:top;display:block}
+.feat .ft{padding:26px 28px 28px 0}
+.feat h3{font-size:clamp(28px,3.6vw,40px);margin:.4em 0 .3em}
+.feat p{color:#dbe2f3}.feat .call{color:var(--y);font-weight:600;margin:16px 0 0}
+.badge{display:inline-block;background:var(--y);color:#0c1631;font-weight:600;font-size:14px;padding:5px 14px;border-radius:999px}
+.info{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.info li{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 14px}.info b{display:block;font-size:13px;color:#b9c6e8;font-weight:600}.info span{font-weight:600}
+@media(max-width:760px){.feat{grid-template-columns:1fr}.feat img{max-height:420px}.feat .ft{padding:0 20px 24px}}
+.news .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.nc{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.nc .art{height:150px;display:grid;place-items:center;font:800 clamp(40px,6vw,56px)/1 "Barlow Condensed";color:#0c1631}
+.nc .art.ph{position:relative;height:220px;background:#000}.nc .art.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}.nc .art.ph span{position:absolute;left:14px;bottom:12px;background:var(--y);color:#0c1631;padding:4px 14px;border-radius:999px;font-size:30px}
+.nc .body{padding:20px 22px 24px}
+.nc .tag{font-size:13px;font-weight:600;color:var(--soft)}
+.nc h3{margin:.3em 0 .3em;font-size:23px}.nc p{margin:0;color:var(--soft)}
+@media(max-width:860px){.news .cards{grid-template-columns:1fr}}
+</style>
+<section class="band news" id="noticias">
+  <div class="wrap">
+    <div class="lead">Notícias</div>
+    <h2>Conquistas que viram história</h2>
+    <article class="feat">
+      <img src="fotos/final-sub10.jpg" alt="Cartaz da final do Campeonato Amazonense de Fut 7 Sub-10: MEC x Paris Academy Manaus" loading="lazy">
+      <div class="ft">
+        <span class="badge">Próximo jogo · Final</span>
+        <h3>MEC na grande final do Amazonense de Fut 7 Sub-10</h3>
+        <p>Depois de muitas batalhas, superação e união, a águia chegou à decisão. O MEC enfrenta o Paris Academy Manaus valendo o título do Campeonato Amazonense de Fut 7, categoria Sub-10.</p>
+        <ul class="info">
+          <li><b>Data</b><span>Sábado, 5 de dezembro</span></li>
+          <li><b>Horário</b><span>9h</span></li>
+          <li><b>Local</b><span>Arena Laranjeiras</span></li>
+          <li><b>Competição</b><span>Campeonato Amazonense Fut 7 · FAFS7</span></li>
+        </ul>
+        <p class="call">Vem com a gente apoiar os meninos. MEC sempre MEC!</p>
+      </div>
+    </article>
+    <div class="cards">
+      <article class="nc"><div class="art ph"><img src="fotos/taca.jpg" alt="Atleta do MEC comemorando em quadra" loading="lazy"><span>Quartas</span></div><div class="body"><span class="tag">Taça Brasil · nov/2026</span><h3>Geração 2014 entre as oito melhores do Brasil</h3><p>Na primeira Taça Brasil Sub-12 de futsal, em Chapecó–SC, os meninos do MEC chegaram às quartas de final.</p></div></article>
+      <article class="nc"><div class="art" style="background:linear-gradient(135deg,#145a3e,#0f2560);color:var(--y)">2027</div><div class="body"><span class="tag">Lei de Incentivo</span><h3>MEC contemplado e com nova parceira</h3><p>O projeto do clube foi aprovado na Lei de Incentivo ao Esporte para 2027 e chega com o apoio da Honda.</p></div></article>
+      <article class="nc"><div class="art" style="background:#fff;border-bottom:1px solid var(--line)">Sub-13</div><div class="body"><span class="tag">Próximo objetivo</span><h3>Rumo à Taça Brasil Sub-13</h3><p>A geração 2014 segue em preparação para voltar à competição nacional e ir ainda mais longe.</p></div></article>
+    </div>
+  </div>
+</section>
+
+
+<style>
+.gal{background:var(--g);color:#fff}
+.gal .lead{color:#b9c6e8}
+.grid-g{columns:3 260px;column-gap:14px;margin-top:26px}
+.grid-g figure{margin:0 0 14px;break-inside:avoid;border-radius:16px;overflow:hidden;background:#0a1a45}
+.grid-g img{display:block;width:100%;height:auto;transition:transform .4s}
+.grid-g figure:hover img{transform:scale(1.04)}
+@media(max-width:600px){.grid-g{columns:2;column-gap:10px}.grid-g figure{margin-bottom:10px;border-radius:12px}}
+</style>
+<section class="band gal" id="galeria">
+  <div class="wrap">
+    <div class="lead">Galeria</div>
+    <h2>A águia em campo</h2>
+    <p style="color:#dbe2f3">Momentos dos nossos atletas no futsal e no campo, em Manaus e pelo Brasil.</p>
+    <div class="grid-g" id="gal"></div>
+  </div>
+</section>
+
+<style>
+.transp{background:var(--y);color:#0c1631}
+.transp .lead{color:#5a4a00}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 10px}
+.num{background:#fff;border-radius:18px;padding:20px}
+.num b{display:block;font:800 clamp(38px,5vw,56px)/1 "Barlow Condensed";color:#0f2560}
+.num span{font-weight:600}
+.transp .note{color:#5a4a00}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band transp" id="transparencia">
+  <div class="wrap">
+    <div class="lead">Transparência</div>
+    <h2>Resultados que todo mundo pode ver</h2>
+    <p>Prestamos contas aos atletas, às famílias e a quem acredita no MEC. Os números do clube e os relatórios do projeto incentivado ficam disponíveis aqui.</p>
+    <div class="nums">
+      <div class="num"><b>+1.200</b><span>atletas beneficiados</span></div>
+      <div class="num"><b>15</b><span>anos de história</span></div>
+      <div class="num"><b>12</b><span>profissionais de Educação Física</span></div>
+      <div class="num"><b>6</b><span>profissionais de Fisioterapia</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.partners .tier{margin-top:26px}
+.partners h3{font-size:20px;color:var(--soft)}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:14px}
+.lg{background:#fff;border:1px solid var(--line);border-radius:16px;height:130px;display:grid;place-items:center;text-align:center;padding:18px 22px;box-shadow:0 2px 0 var(--line)}
+.lg img{max-width:100%;max-height:88px;width:auto;height:auto;object-fit:contain}
+.lg.txt{background:var(--card);color:var(--ink)}
+.lg small{display:block;font:400 14px Barlow;color:var(--soft);margin-top:4px}
+</style>
+<section class="band partners" id="parceiros">
+  <div class="wrap">
+    <div class="lead">Parceiros</div>
+    <h2>Quem joga junto com o MEC</h2>
+    <p>Empresas que acreditam no futebol de base de Manaus e ajudam o MEC a levar seus atletas mais longe.</p>
+    <div class="tier"><h3>Patrocinadores</h3><div class="logos">
+      <div class="lg"><img src="logos/honda.jpg" alt="Honda"></div>
+      <div class="lg"><img src="logos/eucatur.jpg" alt="Eucatur"></div>
+      <div class="lg"><img src="logos/forcekargo.jpg" alt="Force Kargo Transportes de Cargas"></div>
+      <div class="lg"><img src="logos/tecnoradio.jpg" alt="Tecnorádio"></div>
+      <div class="lg"><img src="logos/victrix.jpg" alt="Victrix Consultoria Tributária"></div>
+    </div></div>
+    <div class="tier"><h3>Apoio</h3><div class="logos"><div class="lg"><img src="logos/arena-premium.jpg" alt="Arena Premium"></div><div class="lg"><img src="logos/lei-incentivo.jpg" alt="Lei de Incentivo ao Esporte"></div></div></div>
+  </div>
+</section>
+
+<style>
+.cta{background:var(--g);color:#fff;text-align:center}
+.cta h2{font-size:clamp(38px,6vw,64px)}.cta p{margin:0 auto 26px;color:#dbe2f3}
+.cta .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.cta .tel{font:800 clamp(28px,5vw,40px) "Barlow Condensed";color:var(--y);white-space:nowrap;margin-bottom:20px}
+</style>
+<section class="band cta" id="apoie">
+  <div class="wrap">
+    <div class="lead" style="color:#b9c6e8">Faça parte do time MEC</div>
+    <h2>A próxima vitória <em>pode ter o seu nome.</em></h2>
+    <p>Empresas podem apoiar pela Lei de Incentivo ao Esporte, famílias podem inscrever seus filhos e voluntários são sempre bem-vindos.</p>
+    <div class="tel">(92) 99380-4906</div>
+    <div class="acts">
+      <a class="btn b-y" href="https://wa.me/5592993804906?text=Ol%C3%A1!%20Quero%20apoiar%20o%20MEC." target="_blank" rel="noopener">Quero apoiar</a>
+      <a class="btn b-o" href="https://wa.me/5592993804906?text=Ol%C3%A1!%20Quero%20fazer%20uma%20inscri%C3%A7%C3%A3o%20no%20MEC." target="_blank" rel="noopener">Fazer inscrição</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{border-top:6px solid var(--r);background:#081739;color:#c9d3ee;font-size:15px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
+.foot b{color:#fff;font-size:17px}.foot ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.foot a{text-decoration:none}.foot a:hover{color:var(--y)}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.up{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;background:var(--y);color:#0c1631;display:grid;place-items:center;text-decoration:none;font-weight:800;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+@media(max-width:760px){.foot .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <div><b>MEC – Futebol Clube</b><p style="margin-top:8px">Manaus Esporte em Cristo. Formando atletas e cidadãos pelo futebol, com fé e disciplina.</p><a class="btn b-y" href="#apoie">Fortaleça o MEC</a></div>
+    <div><b>Caminhos</b><ul><li><a href="#inicio">Início</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#noticias">Notícias</a></li><li><a href="#transparencia">Transparência</a></li></ul></div>
+    <div><b>Contato</b><ul><li>WhatsApp (92) 99380-4906</li><li><a href="https://www.instagram.com/mecsempremec/" target="_blank" rel="noopener">Instagram @mecsempremec</a></li><li>Rua Cariré, 35 – Núcleo 16<br>Novo Aleixo · Manaus–AM</li></ul></div>
+  </div>
+  <div class="wrap legal"><span>© Manaus Esporte em Cristo · CNPJ 54.435.469/0001-82 · Desde 2011</span><span>MEC sempre MEC</span></div>
+</footer>
+<a class="up" href="#top" aria-label="Voltar ao topo">↑</a>
+
+<script>
+{
+  const top=document.getElementById('top'),b=document.getElementById('menuBtn');
+  b.addEventListener('click',()=>{const o=top.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  document.getElementById('gal').innerHTML=Array.from({length:13},(_,i)=>`<figure><img src="fotos/galeria/g${String(i+1).padStart(2,'0')}.jpg" alt="Atletas do MEC em jogo" loading="lazy"></figure>`).join('');
+  const NEWS=[
+   {img:'fotos/news-final.jpg',tag:'Próximo jogo · Final',t:'MEC na grande final do Amazonense de Fut 7 Sub-10',r:'Sábado, 5 de dezembro, às 9h, na Arena Laranjeiras. A águia decide o título contra o Paris Academy Manaus.',
+    b:['Depois de muitas batalhas, superação, esforço e união, os meninos do Sub-10 colocaram o MEC na grande final do Campeonato Amazonense de Fut 7, organizado pela FAFS7.','O adversário na decisão é o Paris Academy Manaus. A partida acontece neste sábado, 5 de dezembro, às 9h, na Arena Laranjeiras.','Família, amigos e torcedores: vamos juntos apoiar a águia na guerra final. MEC sempre MEC!']},
+   {img:'fotos/news-chape-gol.jpg',extra:'fotos/news-chape.jpg',tag:'Amistoso · 27 nov 2026',t:'Da quadra ao campo: MEC enfrenta a Chapecoense no CT do clube',r:'Durante a viagem da Taça Brasil, a geração 2014 jogou um amistoso Sub-12 contra a Chapecoense, em Chapecó.',
+    b:['Os meninos de Manaus tiveram um novo desafio durante a passagem por Santa Catarina. Na sexta-feira, 27 de novembro, o Manaus Esporte em Cristo (MEC) enfrentou a equipe Sub-12 da Chapecoense em um amistoso no centro de treinamento do clube, em Chapecó. A delegação amazonense, que atravessou o país para disputar a Taça Brasil de Futsal, aproveitou a viagem para levar a geração 2014 também ao campo.','Depois de chegar às quartas de final da competição nacional nas quadras, os atletas do MEC puderam conhecer de perto o ambiente de formação da Chapecoense. A equipe manauara é a atual campeã amazonense de futebol de campo na categoria Sub-12. Jogar no CT, diante dos meninos que treinam ali, deu ao encontro um significado especial. Para quem saiu de Manaus com a expectativa de representar o Amazonas no futsal, a viagem reservou ainda a oportunidade de vestir a mesma camisa em outra modalidade, diante de uma equipe da mesma faixa etária.','A mudança da quadra para o campo trouxe desafios próprios. Se no futsal a bola circula em espaços curtos, no campo as distâncias aumentam. Um companheiro que na quadra estaria a poucos passos pode aparecer do outro lado do gramado. Olhar antes de receber a bola, escolher o passe e se aproximar para dar opção a quem está com ela ganham outra dimensão. Foi essa experiência que o amistoso acrescentou à formação dos garotos.','O jogo-treino também fez parte de uma aproximação entre o MEC e a base da Chapecoense. Na organização do encontro, o clube catarinense informou que seus treinadores acompanhariam os atletas durante a atividade. Para os meninos do projeto manauara, foi uma oportunidade de mostrar em campo o trabalho que começa nos treinos em Manaus.','Para as famílias e os professores que acompanham essa geração desde os primeiros passos, fica uma imagem para guardar desta passagem por Chapecó. A milhares de quilômetros de casa, os meninos de Manaus entraram no CT da Chapecoense com o escudo do MEC no peito e uma partida pela frente. É uma história que agora faz parte da caminhada de cada um deles.','MEC sempre MEC.']},
+   {img:'fotos/news-taca.jpg',tag:'Taça Brasil · Nov 2026',t:'Geração 2014 entre as oito melhores do Brasil',r:'Na primeira Taça Brasil Sub-12, em Chapecó–SC, o MEC chegou às quartas de final.',
+    b:['A geração 2014 do MEC viveu em novembro de 2026 a sua primeira Taça Brasil de Futsal Sub-12, disputada em Chapecó, Santa Catarina.','Enfrentando equipes de todo o país, os meninos de Manaus avançaram até as quartas de final e terminaram entre as oito melhores equipes do Brasil, uma campanha histórica para o futebol de base do clube.','O próximo objetivo já está traçado: voltar à competição na Taça Brasil Sub-13 e ir ainda mais longe.']},
+   {img:'fotos/news-lei.jpg',tag:'Lei de Incentivo · 2027',t:'MEC contemplado na Lei de Incentivo ao Esporte',r:'Projeto aprovado para 2027, com a Honda como nova parceira do clube.',
+    b:['O MEC foi contemplado pela Lei de Incentivo ao Esporte para 2027. O projeto vai ampliar o atendimento e dar mais estrutura aos atletas da base.','A Honda chega como nova parceira, somando-se a Eucatur, Force Kargo, Tecnorádio e Victrix, que já apoiam o clube.','Empresas que quiserem apoiar o esporte em Manaus podem destinar parte do imposto de renda ao projeto. Fale com o MEC pelo WhatsApp (92) 99380-4906.']}
+  ];
+  const track=document.getElementById('track'),dots=document.getElementById('dots'),modal=document.getElementById('modal'),mbody=document.getElementById('mbody'),bar=document.getElementById('bar');
+  track.innerHTML=NEWS.map((n,i)=>`<article class="slide${i?'':' on'}" data-i="${i}"><div class="tx"><span class="badge" style="align-self:flex-start">${n.tag}</span><h2>${n.t}</h2><p>${n.r}</p><button class="btn b-y more" data-i="${i}">Ler notícia</button></div><div class="im"><img src="${n.img}" alt="${n.t}" ${i?'loading="lazy"':''}></div></article>`).join('');
+  dots.innerHTML=NEWS.map((_,i)=>`<button aria-label="Notícia ${i+1}" data-i="${i}"></button>`).join('');
+  const slides=track.querySelectorAll('.slide');let cur=0,timer,paused=false;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go=i=>{cur=(i+NEWS.length)%NEWS.length;slides.forEach((s,k)=>s.classList.toggle('on',k===cur));dots.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===cur));restart();};
+  const restart=()=>{clearTimeout(timer);bar.classList.remove('run');void bar.offsetWidth;if(paused)return;if(!reduce)bar.classList.add('run');timer=setTimeout(()=>go(cur+1),6000);};
+  document.getElementById('prev').onclick=e=>{e.stopPropagation();go(cur-1);};
+  document.getElementById('next').onclick=e=>{e.stopPropagation();go(cur+1);};
+  dots.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(b)go(+b.dataset.i);});
+  let sx=null;track.addEventListener('pointerdown',e=>{sx=e.clientX;});
+  track.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));track.dataset.swiped=1;}});
+  const openN=i=>{const n=NEWS[i];mbody.innerHTML=`<img class="mimg" src="${n.img}" alt=""><div class="mc"><span class="badge">${n.tag}</span><h2 style="margin-top:12px">${n.t}</h2>${n.b.map(p=>`<p>${p}</p>`).join('')}${n.extra?`<img class="mx2" src="${n.extra}" alt="">`:''}<a class="btn b-g" href="https://wa.me/5592993804906" target="_blank" rel="noopener">Falar com o MEC</a></div>`;modal.classList.add('open');paused=true;restart();document.getElementById('mx').focus();};
+  const closeN=()=>{modal.classList.remove('open');paused=false;restart();};
+  track.addEventListener('click',e=>{if(track.dataset.swiped){delete track.dataset.swiped;return;}const sl=e.target.closest('.slide');if(sl)openN(+sl.dataset.i);});
+  document.getElementById('mx').onclick=closeN;
+  modal.addEventListener('click',e=>{if(e.target===modal)closeN();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeN();});
+  go(0);
+  const Y=new Date().getFullYear(),gens=[2018,2017,2016,2015,2014,2013,2012,2011];
+  const notes={2014:'Quartas de final da Taça Brasil Sub-12 (2026)'};
+  document.getElementById('catRow').innerHTML=gens.map(g=>`<div class="cat"><b>${g}</b><span>Geração ${g} · Sub-${Y-g}</span><small>${notes[g]||'Treinos e competições da categoria'}</small></div>`).join('')+`<div class="cat f"><b>As Brabas</b><span>Futebol feminino</span><small>Rosa e amarelo</small></div>`;
+  const teams=gens.map(g=>({id:'g'+g,n:'Geração '+g,fem:false})).concat([{id:'fem',n:'As Brabas',fem:true}]);
+  const ELENCO=[{"n":"Adan","g":2012,"f":"adan"},{"n":"Capote","g":2011,"f":"capote"},{"n":"Izaac","g":2011,"f":"izaac"},{"n":"Guilherme","g":2012,"f":"guilherme"},{"n":"Kennedy","g":2013,"f":"kennedy"},{"n":"Vinicius","g":2011,"f":"vinicius"},{"n":"PG","g":2012,"f":"pg"},{"n":"Ryan","g":2011,"f":"ryan"},{"n":"Daniel S.","g":2011,"f":"daniels"},{"n":"Jorge","g":2011,"f":"jorge"},{"n":"Alefe","g":2011,"f":"alefe"},{"n":"Saulo","g":2013,"f":"saulo"},{"n":"Juan","g":2013,"f":"juan"},{"n":"Davi","g":2011,"f":"davi"},{"n":"Gustavo","g":2012,"f":"gustavo"},{"n":"Calebe","g":2011,"f":"calebe"},{"n":"Bernardo M.","g":2011,"f":"bernardom"},{"n":"Amadeu","g":2012,"f":"amadeu"},{"n":"Daniel L.","g":2014,"f":"daniell"},{"n":"Pedro O.","g":2013,"f":"pedroo"},{"n":"Gabriel F.","g":2014,"f":"gabrielf"},{"n":"Derik","g":2015,"f":"derik"},{"n":"Bernardo S.","g":2013,"f":"bernardos"},{"n":"Ezio","g":2013,"f":"ezio"},{"n":"PH","g":2013,"f":"ph"},{"n":"Miguel","g":2015,"f":"miguel"},{"n":"Gabriel A.","g":2015,"f":"gabriela"},{"n":"Hudson","g":2015,"f":"hudson"},{"n":"Benício","g":2014,"f":"benicio"},{"n":"Araújo","g":2015,"f":"araujo"},{"n":"Nycollas","g":2014,"f":"nycollas"},{"n":"Douglas","g":2014,"f":"douglas"},{"n":"Wesley","g":2015,"f":"wesley"},{"n":"Kaká","g":2015,"f":"kaka"},{"n":"João S.","g":2013,"f":"joaos"},{"n":"Thony","g":2013,"f":"thony"},{"n":"Adryan","g":2013,"f":"adryan"},{"n":"Courtois","g":2015,"f":"courtois"},{"n":"Neto","g":2015,"f":"neto"},{"n":"Rudson","g":2015,"f":"rudson"},{"n":"Airton","g":2011,"f":null},{"n":"Gabriel R.","g":2015,"f":"gabrielr"},{"n":"Isaac","g":2015,"f":"isaac"},{"n":"Samuca","g":2011,"f":"samuca"},{"n":"Nicollas","g":2013,"f":"nicollas"},{"n":"Fernando","g":2011,"f":"fernando"},{"n":"Bernardo R.","g":2015,"f":"bernardor"},{"n":"Dyballa","g":2015,"f":"dyballa"},{"n":"Manoel","g":2015,"f":"manoel"},{"n":"Cebolinha","g":2013,"f":"cebolinha"},{"n":"Bernardo F.","g":2015,"f":"bernardof"},{"n":"Emanuel","g":2014,"f":"emanuel"},{"n":"Kleyton","g":2011,"f":"kleyton"},{"n":"Yan","g":2014,"f":"yan"},{"n":"Fabiano","g":2013,"f":"fabiano"},{"n":"Caleb","g":2015,"f":"caleb"},{"n":"Júlio P.","g":2014,"f":"juliop"},{"n":"Joaquim","g":2013,"f":"joaquim"},{"n":"João F.","g":2013,"f":"joaof"},{"n":"Pedro V.","g":2013,"f":"pedrov"},{"n":"André","g":2014,"f":"andre"},{"n":"Levi","g":2015,"f":"levi"},{"n":"Davi Lucarelli","g":2013,"f":"davilucarelli"},{"n":"Júlio B.","g":2013,"f":"juliob"},{"n":"Emmanuel","g":2014,"f":"emmanuel"},{"n":"Francivan","g":2011,"f":"francivan"},{"n":"José Neto","g":2013,"f":"joseneto"},{"n":"Daniel S.","g":2015,"f":"daniels2"},{"n":"Nilo","g":2015,"f":"nilo"},{"n":"Ricardo","g":2012,"f":null},{"n":"Bryan","g":2014,"f":null},{"n":"Levy","g":2014,"f":"levy"}];
+  const shirt=c=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 12 L50 20 L70 12 L92 28 L82 46 L74 40 L74 92 L26 92 L26 40 L18 46 L8 28Z" fill="${c}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><text x="50" y="72" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="18" fill="#0f2560">MEC</text></svg>`;
+  const tabs=document.getElementById('tabs'),pl=document.getElementById('players');
+  const show=id=>{const t=teams.find(x=>x.id===id);
+    tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.id===id));
+    const list=t.fem?[]:ELENCO.filter(a=>'g'+a.g===id);
+    pl.innerHTML=list.length?list.map(a=>`<div class="pl"><div class="ph">${a.f?`<img src="fotos/elenco/${a.f}.jpg" alt="${a.n}" loading="lazy">`:shirt('#ffc914')}</div><div class="in"><b>${a.n}</b><span>${t.n}</span></div></div>`).join(''):`<p class="empty">Elenco ${t.fem?'das Brabas':'desta geração'} em breve.</p>`;};
+  tabs.innerHTML=teams.map(t=>`<button role="tab" data-id="${t.id}">${t.n}</button>`).join('');
+  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)});
+  show('g2014');
+  top.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{top.classList.remove('open');b.setAttribute('aria-expanded','false')}));
+}
+</script>
+</body>
+</html>
