@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MEC Futebol Clube</title>
+<title>MEC – Manaus Esporte em Cristo | Futebol de base em Manaus</title>
+<meta name="description" content="Site oficial do MEC – Manaus Esporte em Cristo, clube formador de futebol e futsal em Manaus desde 2011. Categorias de base, As Brabas do MEC, MEC Academy, títulos, notícias e transparência.">
+<link rel="canonical" href="https://mecsempremec.com.br/">
+<meta name="theme-color" content="#0f2560">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="MEC – Manaus Esporte em Cristo">
+<meta property="og:title" content="MEC – Manaus Esporte em Cristo">
+<meta property="og:description" content="Clube formador de futebol e futsal em Manaus desde 2011. Cada menino em campo é uma vida em formação.">
+<meta property="og:url" content="https://mecsempremec.com.br/">
+<meta property="og:image" content="https://mecsempremec.com.br/escudo.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsOrganization", "name": "MEC – Manaus Esporte em Cristo", "alternateName": ["MEC Futebol Clube", "MEC Academy", "MEC sempre MEC"], "url": "https://mecsempremec.com.br/", "logo": "https://mecsempremec.com.br/escudo.png", "sport": ["Futebol", "Futsal"], "foundingDate": "2011-08-01", "founder": {"@type": "Person", "name": "José Batista de Souza"}, "telephone": "+55-92-99380-4906", "address": {"@type": "PostalAddress", "streetAddress": "Rua Cariré, 35 – Núcleo 16, Novo Aleixo", "addressLocality": "Manaus", "addressRegion": "AM", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/mecsempremec/"]}</script>
 <link rel="icon" href="escudo-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -351,6 +363,8 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .nc .tag{font-size:13px;font-weight:600;color:var(--soft)}
 .nc h3{margin:.3em 0 .3em;font-size:23px}.nc p{margin:0;color:var(--soft)}
 @media(max-width:860px){.news .cards{grid-template-columns:1fr}}
+.arq{margin-top:34px}.arq h3{font:800 26px "Barlow Condensed";text-transform:uppercase;margin:0 0 10px}.arq ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.arq button{width:100%;min-height:48px;display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);font:600 16px Barlow;cursor:pointer}.arq button small{flex:0 0 auto;color:var(--soft);font-weight:600;min-width:72px}
+
 </style>
 <section class="band news" id="noticias">
   <div class="wrap">
@@ -376,6 +390,10 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
       <article class="nc"><div class="art" style="background:linear-gradient(135deg,#145a3e,#0f2560);color:var(--y)">2027</div><div class="body"><span class="tag">Lei de Incentivo</span><h3>MEC contemplado e com nova parceira</h3><p>O projeto do clube foi aprovado na Lei de Incentivo ao Esporte para 2027 e chega com o apoio da Honda.</p></div></article>
       <article class="nc"><div class="art" style="background:#fff;border-bottom:1px solid var(--line)">Sub-13</div><div class="body"><span class="tag">Próximo objetivo</span><h3>Rumo à Taça Brasil Sub-13</h3><p>A geração 2014 segue em preparação para voltar à competição nacional e ir ainda mais longe.</p></div></article>
     </div>
+  <div class="arq" id="arqBox" hidden>
+    <h3>Arquivo de notícias</h3>
+    <ul id="arq"></ul>
+  </div>
   </div>
 </section>
 
@@ -522,23 +540,31 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
   b.addEventListener('click',()=>{const o=top.classList.toggle('open');b.setAttribute('aria-expanded',o)});
   document.getElementById('gal').innerHTML=Array.from({length:13},(_,i)=>`<figure><img src="fotos/galeria/g${String(i+1).padStart(2,'0')}.jpg" alt="Atletas do MEC em jogo" loading="lazy"></figure>`).join('');
   const NEWS=[
-   {img:'fotos/news-brabas-campeas.jpg',tag:'Campeãs · Copa Rei Falcão · Sub-11',t:'As Brabas do MEC são campeãs da II Copa Rei Falcão',r:'Título inédito no Sub-11: um elenco 100% feminino venceu o AFC por 2 a 1 na final de uma competição masculina. Carlinha foi eleita a melhor jogadora e Isadora a melhor goleira.',
+   {d:'2026-12-07',img:'fotos/news-brabas-campeas.jpg',tag:'Campeãs · Copa Rei Falcão · Sub-11',t:'As Brabas do MEC são campeãs da II Copa Rei Falcão',r:'Título inédito no Sub-11: um elenco 100% feminino venceu o AFC por 2 a 1 na final de uma competição masculina. Carlinha foi eleita a melhor jogadora e Isadora a melhor goleira.',
     b:["As Brabas do MEC fizeram história. No domingo (06/12), no Ginásio Renné Monteiro, o time disputou sua primeira final oficial com um elenco 100% feminino numa competição masculina. Venceu o AFC por 2 a 1 e conquistou o título inédito da categoria Sub-11 da II Copa Rei Falcão das Escolinhas de Futsal.", "O MEC saiu na frente com gol de Flavinha, 1 a 0. O AFC empatou ainda no primeiro tempo. No segundo tempo, Carlinha desempatou e fez 2 a 1 para as Brabas, que seguraram o resultado até o apito final.", "Artilheira da equipe e um dos destaques da campanha, Carlinha também foi eleita a melhor jogadora da competição. A goleira Isadora recebeu o prêmio de melhor goleira.", "A festa foi bonita, com medalhas, taça erguida e as famílias comemorando junto. As meninas provaram dentro de quadra o que o MEC sempre disse: lugar de mulher é onde ela quiser. Parabéns, Brabas!", "MEC sempre MEC!"]},
-   {img:'fotos/news-final-sub10-vice.jpg',tag:'Resultado · Final Sub-10 · 05/12',t:'MEC Sub-10 busca o empate nos minutos finais, marca no último lance e fica com o vice do Campeonato FAFS7',r:'Luquinhas marcou duas vezes e Marc empatou em 3 a 3 no último lance. O PSG venceu o shootout por 1 a 0.',
+   {d:'2026-12-05',img:'fotos/news-final-sub10-vice.jpg',tag:'Resultado · Final Sub-10 · 05/12',t:'MEC Sub-10 busca o empate nos minutos finais, marca no último lance e fica com o vice do Campeonato FAFS7',r:'Luquinhas marcou duas vezes e Marc empatou em 3 a 3 no último lance. O PSG venceu o shootout por 1 a 0.',
     b:["O PSG saiu na frente na final do Campeonato FAFS7, e a primeira resposta do Manaus Esporte em Cristo veio dos pés de Luquinhas. Em uma cobrança de falta, ele marcou o primeiro gol do MEC e empatou a partida em 1 a 1. Ainda no primeiro tempo, o PSG voltou a marcar e foi para o intervalo vencendo por 2 a 1.", "Na segunda etapa, o PSG ampliou para 3 a 1. Com dois gols de desvantagem, o MEC teve a oportunidade de encostar no placar em uma cobrança de pênalti. Luquinhas assumiu a cobrança, converteu e fez seu segundo gol na final. Com o placar em 3 a 2, os meninos do MEC foram buscar o empate nos minutos finais.", "O gol veio no último lance da partida. A bola sobrou dentro da área para Marc, que aproveitou a chance e fez 3 a 3. Pela segunda vez na final, o MEC conseguiu igualar o placar. Dessa vez, o gol levou a decisão do título para o shootout.", "Otávio abriu a série do MEC e chutou para fora. Na sequência, o PSG converteu sua primeira cobrança e fez 1 a 0. Na segunda tentativa do MEC, Julian tentou driblar o goleiro adversário, mas não conseguiu marcar. O PSG voltou para sua segunda cobrança, e o goleiro Kaue saiu para a dividida. Em um lance polêmico, ele fez a defesa e manteve o MEC na disputa.", "Na terceira cobrança, os meninos do MEC ainda tinham a oportunidade de empatar a série, mas o goleiro do PSG defendeu. Com a vitória por 1 a 0 no shootout, o PSG conquistou o título, e o MEC encerrou o Campeonato FAFS7 como vice-campeão da categoria Sub-10.", "Perto de completar um ano juntos, esses meninos chegaram a mais uma final. Para as famílias que acompanham o grupo desde os primeiros jogos, fica a lembrança de uma equipe que estava dois gols atrás e seguiu acreditando até Marc encontrar a bola na área e marcar no último lance. Parabéns, meninos!", "MEC sempre MEC!"]},
-   {img:'fotos/news-chape-gol.jpg',extra:'fotos/news-chape.jpg',tag:'Amistoso · 27 nov 2026',t:'Da quadra ao campo: MEC enfrenta a Chapecoense no CT do clube',r:'Durante a viagem da Taça Brasil, a geração 2014 jogou um amistoso Sub-12 contra a Chapecoense, em Chapecó.',
+   {d:'2026-11-27',img:'fotos/news-chape-gol.jpg',extra:'fotos/news-chape.jpg',tag:'Amistoso · 27 nov 2026',t:'Da quadra ao campo: MEC enfrenta a Chapecoense no CT do clube',r:'Durante a viagem da Taça Brasil, a geração 2014 jogou um amistoso Sub-12 contra a Chapecoense, em Chapecó.',
     b:['Os meninos de Manaus tiveram um novo desafio durante a passagem por Santa Catarina. Na sexta-feira, 27 de novembro, o Manaus Esporte em Cristo (MEC) enfrentou a equipe Sub-12 da Chapecoense em um amistoso no centro de treinamento do clube, em Chapecó. A delegação amazonense, que atravessou o país para disputar a Taça Brasil de Futsal, aproveitou a viagem para levar a geração 2014 também ao campo.','Depois de chegar às quartas de final da competição nacional nas quadras, os atletas do MEC puderam conhecer de perto o ambiente de formação da Chapecoense. A equipe manauara é a atual campeã amazonense de futebol de campo na categoria Sub-12. Jogar no CT, diante dos meninos que treinam ali, deu ao encontro um significado especial. Para quem saiu de Manaus com a expectativa de representar o Amazonas no futsal, a viagem reservou ainda a oportunidade de vestir a mesma camisa em outra modalidade, diante de uma equipe da mesma faixa etária.','A mudança da quadra para o campo trouxe desafios próprios. Se no futsal a bola circula em espaços curtos, no campo as distâncias aumentam. Um companheiro que na quadra estaria a poucos passos pode aparecer do outro lado do gramado. Olhar antes de receber a bola, escolher o passe e se aproximar para dar opção a quem está com ela ganham outra dimensão. Foi essa experiência que o amistoso acrescentou à formação dos garotos.','O jogo-treino também fez parte de uma aproximação entre o MEC e a base da Chapecoense. Na organização do encontro, o clube catarinense informou que seus treinadores acompanhariam os atletas durante a atividade. Para os meninos do projeto manauara, foi uma oportunidade de mostrar em campo o trabalho que começa nos treinos em Manaus.','Para as famílias e os professores que acompanham essa geração desde os primeiros passos, fica uma imagem para guardar desta passagem por Chapecó. A milhares de quilômetros de casa, os meninos de Manaus entraram no CT da Chapecoense com o escudo do MEC no peito e uma partida pela frente. É uma história que agora faz parte da caminhada de cada um deles.','MEC sempre MEC.']},
-   {img:'fotos/news-taca.jpg',tag:'Taça Brasil · Nov 2026',t:'Geração 2014 entre as oito melhores do Brasil',r:'Na primeira Taça Brasil Sub-12, em Chapecó–SC, o MEC chegou às quartas de final.',
+   {d:'2026-11-20',img:'fotos/news-taca.jpg',tag:'Taça Brasil · Nov 2026',t:'Geração 2014 entre as oito melhores do Brasil',r:'Na primeira Taça Brasil Sub-12, em Chapecó–SC, o MEC chegou às quartas de final.',
     b:['A geração 2014 do MEC viveu em novembro de 2026 a sua primeira Taça Brasil de Futsal Sub-12, disputada em Chapecó, Santa Catarina.','Enfrentando equipes de todo o país, os meninos de Manaus avançaram até as quartas de final e terminaram entre as oito melhores equipes do Brasil, uma campanha histórica para o futebol de base do clube.','O próximo objetivo já está traçado: voltar à competição na Taça Brasil Sub-13 e ir ainda mais longe.']},
-   {img:'fotos/news-lei.jpg',tag:'Lei de Incentivo · 2027',t:'MEC contemplado na Lei de Incentivo ao Esporte',r:'Projeto aprovado para 2027, com a Honda como nova parceira do clube.',
+   {d:'2026-12-04',img:'fotos/news-lei.jpg',tag:'Lei de Incentivo · 2027',t:'MEC contemplado na Lei de Incentivo ao Esporte',r:'Projeto aprovado para 2027, com a Honda como nova parceira do clube.',
     b:['O MEC foi contemplado pela Lei de Incentivo ao Esporte. O projeto “Realizando Sonhos” (nº 2502307, processo 71000.082250/2025-64) foi aprovado pela Deliberação nº 1.785, publicada no Diário Oficial da União em 7 de janeiro de 2026, com autorização para captar até R$ 630.666,90.','O projeto vai atender 200 crianças e adolescentes com aulas de futebol e futsal, ampliando o atendimento e dando mais estrutura aos atletas da base. Todos os dados estão na seção Transparência do site.','A Honda chega como nova parceira, somando-se a Eucatur, Force Kargo, Tecnorádio, Victrix, Marina Rio Bello e SJ Sports, que já apoiam o clube.','Empresas que quiserem apoiar o esporte em Manaus podem destinar parte do imposto de renda ao projeto. Fale com o MEC pelo WhatsApp (92) 99380-4906.']}
   ];
   const track=document.getElementById('track'),dots=document.getElementById('dots'),modal=document.getElementById('modal'),mbody=document.getElementById('mbody'),bar=document.getElementById('bar');
-  track.innerHTML=NEWS.map((n,i)=>`<article class="slide${i?'':' on'}" data-i="${i}"><div class="tx"><span class="badge" style="align-self:flex-start">${n.tag}</span><h2>${n.t}</h2><p>${n.r}</p><button class="btn b-y more" data-i="${i}">Ler notícia</button></div><div class="im"><img src="${n.img}" alt="${n.t}" ${i?'loading="lazy"':''}></div></article>`).join('');
-  dots.innerHTML=NEWS.map((_,i)=>`<button aria-label="Notícia ${i+1}" data-i="${i}"></button>`).join('');
+  const DIAS=10,hoje=new Date();hoje.setHours(0,0,0,0);
+  const fim=n=>{if(n.ate)return new Date(n.ate+'T23:59:59');const x=new Date(n.d+'T23:59:59');x.setDate(x.getDate()+DIAS);return x;};
+  const ord=NEWS.map((n,i)=>i).sort((a,b)=>NEWS[b].d.localeCompare(NEWS[a].d));
+  let ACT=ord.filter(i=>fim(NEWS[i])>=hoje);
+  if(ACT.length<3)ACT=ord.slice(0,Math.max(3,ACT.length));
+  const ARQ=ord.filter(i=>!ACT.includes(i));
+  const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  if(ARQ.length){document.getElementById('arqBox').hidden=false;document.getElementById('arq').innerHTML=ARQ.map(i=>{const n=NEWS[i],dt=new Date(n.d+'T12:00');return `<li><button data-n="${i}"><small>${MES[dt.getMonth()]}/${dt.getFullYear()}</small><span>${n.t}</span></button></li>`}).join('');}
+  track.innerHTML=ACT.map((i,p)=>{const n=NEWS[i];return `<article class="slide${p?'':' on'}" data-i="${i}"><div class="tx"><span class="badge" style="align-self:flex-start">${n.tag}</span><h2>${n.t}</h2><p>${n.r}</p><button class="btn b-y more" data-i="${i}">Ler notícia</button></div><div class="im"><img src="${n.img}" alt="${n.t}" ${p?'loading="lazy"':''}></div></article>`}).join('');
+  dots.innerHTML=ACT.map((_,i)=>`<button aria-label="Notícia ${i+1}" data-i="${i}"></button>`).join('');
   const slides=track.querySelectorAll('.slide');let cur=0,timer,paused=false;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const go=i=>{cur=(i+NEWS.length)%NEWS.length;slides.forEach((s,k)=>s.classList.toggle('on',k===cur));dots.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===cur));restart();};
+  const go=i=>{cur=(i+ACT.length)%ACT.length;slides.forEach((s,k)=>s.classList.toggle('on',k===cur));dots.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===cur));restart();};
   const restart=()=>{clearTimeout(timer);bar.classList.remove('run');void bar.offsetWidth;if(paused)return;if(!reduce)bar.classList.add('run');timer=setTimeout(()=>go(cur+1),6000);};
   document.getElementById('prev').onclick=e=>{e.stopPropagation();go(cur-1);};
   document.getElementById('next').onclick=e=>{e.stopPropagation();go(cur+1);};
@@ -549,6 +575,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
   const closeN=()=>{modal.classList.remove('open');paused=false;restart();};
   track.addEventListener('click',e=>{if(track.dataset.swiped){delete track.dataset.swiped;return;}const sl=e.target.closest('.slide');if(sl)openN(+sl.dataset.i);});
   document.getElementById('mx').onclick=closeN;
+  document.getElementById('arq').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openN(+b.dataset.n);});
   modal.addEventListener('click',e=>{if(e.target===modal)closeN();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeN();});
   go(0);
