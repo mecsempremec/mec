@@ -51,7 +51,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
       MEC
     </a>
     <nav aria-label="Menu principal">
-      <a href="#sobre">História</a><a href="#categorias">Categorias</a><a href="#elenco">Elenco</a><a href="#comissao">Professores</a><a href="#projetos">Projetos</a><a href="#noticias">Notícias</a><a href="#galeria">Galeria</a><a href="#transparencia">Transparência</a><a href="#parceiros">Parceiros</a>
+      <a href="#sobre">História</a><a href="#titulos">Títulos</a><a href="#categorias">Categorias</a><a href="#elenco">Elenco</a><a href="#comissao">Professores</a><a href="#projetos">Projetos</a><a href="#noticias">Notícias</a><a href="#galeria">Galeria</a><a href="#transparencia">Transparência</a><a href="#parceiros">Parceiros</a>
     </nav>
     <a class="btn b-y give" href="#apoie">Apoie o MEC</a>
     <button class="menu" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
@@ -178,6 +178,70 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
     </ol>
   </div>
 </section>
+<style>
+.tit .tabs{margin:18px 0 22px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tc{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--y);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.tc .ic{font-size:30px;line-height:1;flex:0 0 36px;text-align:center}
+.tc h3{margin:0 0 4px;font:700 20px/1.15 "Barlow Condensed";text-transform:uppercase}
+.tc p{margin:0;color:var(--soft);font-size:15px}
+.tc .pl{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:var(--g);color:var(--y);font:700 13px Barlow;text-transform:uppercase;letter-spacing:.03em}
+.tc.vice{border-left-color:#9aa6bf}.tc.mk{border-left-color:var(--g2)}.tc.fem{border-left-color:var(--pk)}
+.tsum{margin:0 0 14px;font:700 18px Barlow;color:var(--soft)}
+.tempty{padding:26px;border:2px dashed var(--line);border-radius:14px;color:var(--soft);text-align:center}
+</style>
+<section class="band tit" id="titulos">
+  <div class="wrap">
+    <div class="lead">Títulos</div>
+    <h2>Sala de troféus</h2>
+    <p>As conquistas do MEC ano a ano, desde a fundação em 2011.</p>
+    <div class="tabs" role="tablist" id="ttabs"></div>
+    <p class="tsum" id="tsum"></p>
+    <div class="tgrid" id="tlist"></div>
+  </div>
+</section>
+<script>
+(()=>{
+ const C='campeao',V='vice',M='marco',F='fem';
+ const T={
+  2026:[[F,'Copa Rei Falcão das Escolinhas (II edição)','Futsal · Sub-11 · As Brabas do MEC','Campeãs'],
+        [V,'Campeonato FAFS7','Fut 7 · Sub-10','Vice-campeão'],
+        [M,'Taça Brasil de Futsal','Sub-12 · Chapecó–SC · primeira participação','Quartas de final']],
+  2025:[],
+  2024:[[C,'Iberleague Amazonas – Série Ouro','Sub-10','Campeão'],
+        [C,'Copa Carlos Barbosa','Sub-10','Bicampeão'],
+        [C,'Taça Amazonas FF7SAM','','Campeão'],
+        [V,'FAFS','Primeira final na competição','Finalista']],
+  2023:[[C,'Iberleague Amazonas – Série Prata','Sub-10','Campeão'],
+        [C,'Iberleague Amazonas – Série Prata','Sub-12','Campeão'],
+        [C,'Copa Rei Falcão','','Campeão'],
+        [C,'Copa Carlos Barbosa','Sub-10','Campeão'],
+        [C,'Copa União','','Campeão'],
+        [V,'Federação Amazonense de Futebol (FAF)','Primeira final na competição','Finalista']],
+  2022:[[M,'Federação Amazonense de Futebol (FAF)','Primeira participação em competição da FAF','Estreia']],
+  2021:[[C,'Iberleague Amazonas','Sub-14','Campeão'],[C,'UEEFA League','Sub-15','Bicampeão']],
+  2020:[[M,'MEC clube-empresa','O MEC deixa de ser equipe amadora e se torna empresa','Marco']],
+  2019:[],
+  2018:[[C,'UEEFA Cup','Sub-15 · primeiro título de expressão','Campeão']],
+  2017:[],2016:[],2015:[],2014:[],
+  2013:[[M,'Copa Amadeu Teixeira','Primeira competição de alto nível','Estreia']],
+  2012:[],
+  2011:[[M,'Fundação do MEC','1º de agosto · José Batista de Souza e Renato Palheta de Souza','Fundação']]
+ };
+ const IC={campeao:'🏆',fem:'🏆',vice:'🥈',marco:'⭐'};
+ const tabs=document.getElementById('ttabs'),list=document.getElementById('tlist'),sum=document.getElementById('tsum');
+ const ys=Object.keys(T).sort((a,b)=>b-a);
+ tabs.innerHTML=ys.map(y=>`<button role="tab" data-y="${y}">${y}</button>`).join('');
+ function show(y){
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.y===y));
+  const a=T[y],n=a.filter(x=>x[0]===C||x[0]===F).length;
+  sum.textContent=n?`${y}: ${n} ${n>1?'títulos':'título'}`:'';
+  list.innerHTML=a.length?a.map(([k,t,d,p])=>`<article class="tc ${k==='vice'?'vice':k==='marco'?'mk':k==='fem'?'fem':''}"><span class="ic" aria-hidden="true">${IC[k]}</span><div><h3>${t}</h3>${d?`<p>${d}</p>`:''}<span class="pl">${p}</span></div></article>`).join(''):`<div class="tempty">Os títulos de ${y} serão adicionados em breve.</div>`;
+ }
+ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.y)});
+ show('2026');
+})();
+</script>
 
 <style>
 .cats .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:26px}
