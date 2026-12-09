@@ -64,7 +64,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
       MEC
     </a>
     <nav aria-label="Menu principal">
-      <a href="#sobre">História</a><a href="#titulos">Títulos</a><a href="#categorias">Categorias</a><a href="#elenco">Elenco</a><a href="#comissao">Professores</a><a href="#projetos">Projetos</a><a href="#parcerias">Vídeos</a><a href="#noticias">Notícias</a><a href="#galeria">Galeria</a><a href="#transparencia">Transparência</a><a href="#parceiros">Parceiros</a>
+      <a href="#sobre">História</a><a href="#titulos">Títulos</a><a href="#categorias">Categorias</a><a href="#elenco">Elenco</a><a href="#comissao">Professores</a><a href="#projetos">Projetos</a><a href="#parcerias">Vídeos</a><a href="#noticias">Notícias</a><a href="#galeria">Galeria</a><a href="#transparencia">Transparência</a><a href="#parceiros">Parceiros</a><a href="#contato">Contato</a>
     </nav>
     <a class="btn b-y give" href="#apoie">Apoie o MEC</a>
     <button class="menu" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
@@ -596,6 +596,49 @@ document.querySelectorAll('.vbox').forEach(b=>{const v=b.querySelector('video');
 .up{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;background:var(--y);color:#0c1631;display:grid;place-items:center;text-decoration:none;font-weight:800;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 @media(max-width:760px){.foot .wrap{grid-template-columns:1fr}}
 </style>
+<style>
+.contato .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cf{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
+.cf label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.cf input,.cf select,.cf textarea{font:400 17px Barlow,system-ui,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%;min-height:48px}
+.cf textarea{min-height:140px;resize:vertical}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:none;border-color:var(--g)}
+.cf .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cf .note{font-size:14px;color:var(--soft);margin:0}
+.cf button{justify-self:start;border:0;cursor:pointer}
+.cf .ok{display:none;background:#e7f6ea;border:1px solid #9bd3a6;color:#14532d;border-radius:12px;padding:12px 14px;font-weight:600}
+.cf .ok.on{display:block}
+.hp{position:absolute;left:-9999px}
+@media(max-width:760px){.contato .wrap,.cf .row{grid-template-columns:1fr}}
+</style>
+<section class="band contato" id="contato">
+  <div class="wrap">
+    <div>
+      <div class="lead">Fale com o MEC</div>
+      <h2>Mande sua mensagem</h2>
+      <p>Dúvidas, inscrições, apoio, imprensa ou um recado para o clube. A mensagem chega direto para a diretoria do MEC e não aparece no site.</p>
+      <p>Prefere conversar agora? Chame no WhatsApp <a href="https://wa.me/5592993804906" target="_blank" rel="noopener"><b>(92) 99380-4906</b></a>.</p>
+    </div>
+    <form class="cf" action="https://formsubmit.co/mecsports2011@gmail.com" method="POST">
+      <p class="ok" id="cfok" role="status">✅ Mensagem enviada! Obrigado, o MEC vai responder em breve.</p>
+      <input type="hidden" name="_subject" value="Nova mensagem pelo site do MEC">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://mecsempremec.com.br/?enviado=1#contato">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Nome<input name="nome" required autocomplete="name"></label>
+      <div class="row">
+        <label>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(92) 9____-____"></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+      </div>
+      <label>Assunto<select name="assunto"><option>Inscrição de atleta</option><option>Quero apoiar / patrocinar</option><option>Imprensa</option><option>Elogio ou sugestão</option><option>Outro assunto</option></select></label>
+      <label>Mensagem<textarea name="mensagem" required></textarea></label>
+      <p class="note">Usamos seus dados só para responder a esta mensagem.</p>
+      <button class="btn b-y" type="submit">Enviar mensagem</button>
+    </form>
+  </div>
+</section>
+<script>if(/[?&]enviado=1/.test(location.search))document.getElementById('cfok').classList.add('on');</script>
 <footer class="band foot">
   <div class="wrap">
     <div><b>MEC – Futebol Clube</b><p style="margin-top:8px">Manaus Esporte em Cristo. Formando atletas e cidadãos pelo futebol, com fé e disciplina.</p><a class="btn b-y" href="#apoie">Fortaleça o MEC</a></div>
