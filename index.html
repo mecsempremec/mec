@@ -64,7 +64,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
       MEC
     </a>
     <nav aria-label="Menu principal">
-      <a href="#sobre">História</a><a href="#titulos">Títulos</a><a href="#categorias">Categorias</a><a href="#elenco">Elenco</a><a href="#comissao">Professores</a><a href="#projetos">Projetos</a><a href="#noticias">Notícias</a><a href="#galeria">Galeria</a><a href="#transparencia">Transparência</a><a href="#parceiros">Parceiros</a>
+      <a href="#sobre">História</a><a href="#titulos">Títulos</a><a href="#categorias">Categorias</a><a href="#elenco">Elenco</a><a href="#comissao">Professores</a><a href="#projetos">Projetos</a><a href="#parcerias">Vídeos</a><a href="#noticias">Notícias</a><a href="#galeria">Galeria</a><a href="#transparencia">Transparência</a><a href="#parceiros">Parceiros</a>
     </nav>
     <a class="btn b-y give" href="#apoie">Apoie o MEC</a>
     <button class="menu" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
@@ -345,6 +345,71 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
     </div>
   </div>
 </section>
+
+<style>
+.vids{background:linear-gradient(180deg,#08122e,var(--g) 60%);color:#fff;position:relative;overflow:hidden}
+.vids::before{content:"MEC";position:absolute;right:-2vw;top:-4vw;font:800 italic clamp(160px,26vw,380px)/1 "Barlow Condensed";color:rgba(255,255,255,.04);pointer-events:none}
+.vids .lead{color:var(--y)}
+.vids h2{color:#fff}.vids>.wrap>p{color:#dbe2f3;max-width:640px}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:30px}
+.vcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:16px;display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1fr);gap:20px;align-items:center}
+.vbox{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vplay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45));border:0;cursor:pointer;padding:0}
+.vplay span{width:78px;height:78px;border-radius:50%;background:var(--y);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(245,184,0,.25);transition:transform .2s}
+.vplay span::before{content:"";margin-left:6px;border-left:24px solid #0c1631;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.vplay:hover span{transform:scale(1.08)}
+.vplay em{position:absolute;left:14px;bottom:12px;font:600 14px Barlow,system-ui,sans-serif;font-style:normal;color:#fff;background:rgba(0,0,0,.5);padding:4px 12px;border-radius:999px}
+.vbox.on .vplay{display:none}
+.vtx .duo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.vtx .duo img{height:64px;width:auto;object-fit:contain}
+.vtx .duo .pl{background:#fff;border-radius:12px;padding:8px 12px;height:64px;display:grid;place-items:center}
+.vtx .duo .pl img{height:44px}
+.vtx .duo i{width:2px;height:44px;background:rgba(255,255,255,.3)}
+.vtx .tag{display:inline-block;background:var(--y);color:#0c1631;font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px}
+.vtx h3{font-size:clamp(26px,2.8vw,34px);margin:.35em 0 .25em;color:#fff}
+.vtx p{color:#dbe2f3;margin:0 0 18px}
+@media(max-width:980px){.vgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.vcard{grid-template-columns:1fr}.vbox{max-width:360px;width:100%;margin:0 auto}}
+</style>
+<section class="band vids" id="parcerias">
+  <div class="wrap">
+    <div class="lead">Parcerias em vídeo</div>
+    <h2>Juntos, construindo o futuro</h2>
+    <p>Duas parcerias que levam o MEC mais longe: a Honda, que chega pela Lei de Incentivo ao Esporte, e a Arena Premium, casa da escolinha MEC Academy.</p>
+    <div class="vgrid">
+      <article class="vcard">
+        <div class="vbox">
+          <video src="videos/parceria-honda.mp4" poster="videos/parceria-honda.jpg" preload="none" playsinline></video>
+          <button class="vplay" aria-label="Assistir ao vídeo da parceria MEC e Honda"><span></span><em>1:13</em></button>
+        </div>
+        <div class="vtx">
+          <div class="duo"><img src="escudo.png" alt="MEC"><i></i><div class="pl"><img src="logos/honda.jpg" alt="Honda"></div></div>
+          <span class="tag">Lei de Incentivo ao Esporte</span>
+          <h3>MEC + Honda</h3>
+          <p>O MEC foi contemplado pela Lei de Incentivo ao Esporte e ganhou a Honda como parceira. A força da Amazônia agora joga junto com a gente.</p>
+          <a class="btn b-y" href="#apoie">Apoie o MEC</a>
+        </div>
+      </article>
+      <article class="vcard">
+        <div class="vbox">
+          <video src="videos/mec-academy-arena-premium.mp4" poster="videos/mec-academy-arena-premium.jpg" preload="none" playsinline></video>
+          <button class="vplay" aria-label="Assistir ao vídeo da MEC Academy na Arena Premium"><span></span><em>1:17</em></button>
+        </div>
+        <div class="vtx">
+          <div class="duo"><img src="escudo.png" alt="MEC"><i></i><img src="logos/arena-premium.png" alt="Arena Premium"></div>
+          <span class="tag">Escolinha · Inscrições abertas</span>
+          <h3>MEC Academy na Arena Premium</h3>
+          <p>A escolinha de futebol do MEC na Arena Premium, Av. Nathan Xavier, 825, no Novo Aleixo. Seu filho pode se tornar jogador do MEC.</p>
+          <a class="btn b-y" href="https://wa.me/5592993804906?text=Ol%C3%A1!%20Quero%20inscrever%20meu%20filho%20na%20MEC%20Academy." target="_blank" rel="noopener">Inscrever meu filho</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('.vbox').forEach(b=>{const v=b.querySelector('video');b.querySelector('.vplay').addEventListener('click',()=>{document.querySelectorAll('.vbox video').forEach(o=>{if(o!==v)o.pause()});b.classList.add('on');v.controls=true;v.play()});v.addEventListener('play',()=>{b.classList.add('on');document.querySelectorAll('.vbox video').forEach(o=>{if(o!==v)o.pause()})})});
+</script>
 
 <style>
 .feat{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin-top:26px;background:var(--g);color:#fff;border-radius:24px;overflow:hidden;border-bottom:8px solid var(--y)}
