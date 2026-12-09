@@ -543,6 +543,7 @@ document.querySelectorAll('.vbox').forEach(b=>{const v=b.querySelector('video');
 .lg{background:#fff;border:1px solid var(--line);border-radius:16px;height:130px;display:grid;place-items:center;text-align:center;padding:18px 22px;box-shadow:0 2px 0 var(--line)}
 .lg img{max-width:100%;max-height:88px;width:auto;height:auto;object-fit:contain}
 .lg.txt{background:var(--card);color:var(--ink)}
+.lg.main{grid-column:span 2;height:170px;border:3px solid var(--y)}.lg.main img{max-height:120px}
 .lg small{display:block;font:400 14px Barlow;color:var(--soft);margin-top:4px}
 </style>
 <section class="band partners" id="parceiros">
@@ -550,16 +551,20 @@ document.querySelectorAll('.vbox').forEach(b=>{const v=b.querySelector('video');
     <div class="lead">Parceiros</div>
     <h2>Quem joga junto com o MEC</h2>
     <p>Empresas que acreditam no futebol de base de Manaus e ajudam o MEC a levar seus atletas mais longe.</p>
-    <div class="tier"><h3>Patrocinadores</h3><div class="logos">
-      <div class="lg"><img src="logos/honda.jpg" alt="Honda"></div>
+    <div class="tier"><h3>Patrocinador oficial</h3><div class="logos">
+      <div class="lg main"><img src="logos/honda.jpg" alt="Honda"></div>
+    </div></div>
+    <div class="tier"><h3>Apoio e parceiros</h3><div class="logos">
+      <div class="lg"><img src="logos/arena-premium.png" alt="Arena Premium"></div>
+      <div class="lg"><img src="logos/spoleto.jpg" alt="Pizzaria Spoleto"></div>
       <div class="lg"><img src="logos/eucatur.jpg" alt="Eucatur"></div>
       <div class="lg"><img src="logos/forcekargo.jpg" alt="Force Kargo Transportes de Cargas"></div>
       <div class="lg"><img src="logos/tecnoradio.jpg" alt="Tecnorádio"></div>
       <div class="lg"><img src="logos/victrix.jpg" alt="Victrix Consultoria Tributária"></div>
       <div class="lg"><img src="logos/marinariobello.jpg" alt="Marina Rio Bello"></div>
       <div class="lg"><img src="logos/sjsports.jpg" alt="SJ Sports"></div>
+      <div class="lg"><img src="logos/lei-incentivo.jpg" alt="Lei de Incentivo ao Esporte"></div>
     </div></div>
-    <div class="tier"><h3>Apoio</h3><div class="logos"><div class="lg"><img src="logos/arena-premium.png" alt="Arena Premium"></div><div class="lg"><img src="logos/lei-incentivo.jpg" alt="Lei de Incentivo ao Esporte"></div></div></div>
   </div>
 </section>
 
@@ -615,7 +620,7 @@ document.querySelectorAll('.vbox').forEach(b=>{const v=b.querySelector('video');
    {d:'2026-11-20',img:'fotos/news-taca.jpg',tag:'Taça Brasil · Nov 2026',t:'Geração 2014 entre as oito melhores do Brasil',r:'Na primeira Taça Brasil Sub-12, em Chapecó–SC, o MEC chegou às quartas de final.',
     b:['A geração 2014 do MEC viveu em novembro de 2026 a sua primeira Taça Brasil de Futsal Sub-12, disputada em Chapecó, Santa Catarina.','Enfrentando equipes de todo o país, os meninos de Manaus avançaram até as quartas de final e terminaram entre as oito melhores equipes do Brasil, uma campanha histórica para o futebol de base do clube.','O próximo objetivo já está traçado: voltar à competição na Taça Brasil Sub-13 e ir ainda mais longe.']},
    {d:'2026-12-04',img:'fotos/news-lei.jpg',tag:'Lei de Incentivo · 2027',t:'MEC contemplado na Lei de Incentivo ao Esporte',r:'Projeto aprovado para 2027, com a Honda como nova parceira do clube.',
-    b:['O MEC foi contemplado pela Lei de Incentivo ao Esporte. O projeto “Realizando Sonhos” (nº 2502307, processo 71000.082250/2025-64) foi aprovado pela Deliberação nº 1.785, publicada no Diário Oficial da União em 7 de janeiro de 2026, com autorização para captar até R$ 630.666,90.','O projeto vai atender 200 crianças e adolescentes com aulas de futebol e futsal, ampliando o atendimento e dando mais estrutura aos atletas da base. Todos os dados estão na seção Transparência do site.','A Honda chega como nova parceira, somando-se a Eucatur, Force Kargo, Tecnorádio, Victrix, Marina Rio Bello e SJ Sports, que já apoiam o clube.','Empresas que quiserem apoiar o esporte em Manaus podem destinar parte do imposto de renda ao projeto. Fale com o MEC pelo WhatsApp (92) 99380-4906.']}
+    b:['O MEC foi contemplado pela Lei de Incentivo ao Esporte. O projeto “Realizando Sonhos” (nº 2502307, processo 71000.082250/2025-64) foi aprovado pela Deliberação nº 1.785, publicada no Diário Oficial da União em 7 de janeiro de 2026, com autorização para captar até R$ 630.666,90.','O projeto vai atender 200 crianças e adolescentes com aulas de futebol e futsal, ampliando o atendimento e dando mais estrutura aos atletas da base. Todos os dados estão na seção Transparência do site.','A Honda chega como patrocinadora oficial do MEC, somando-se a Eucatur, Force Kargo, Tecnorádio, Victrix, Marina Rio Bello e SJ Sports, que já apoiam o clube.','Empresas que quiserem apoiar o esporte em Manaus podem destinar parte do imposto de renda ao projeto. Fale com o MEC pelo WhatsApp (92) 99380-4906.']}
   ];
   const track=document.getElementById('track'),dots=document.getElementById('dots'),modal=document.getElementById('modal'),mbody=document.getElementById('mbody'),bar=document.getElementById('bar');
   const DIAS=10,hoje=new Date();hoje.setHours(0,0,0,0);
