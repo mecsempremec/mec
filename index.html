@@ -201,6 +201,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .tc .ic{font-size:30px;line-height:1;flex:0 0 36px;text-align:center}
 .tc h3{margin:0 0 4px;font:700 20px/1.15 "Barlow Condensed";text-transform:uppercase}
 .tc p{margin:0;color:var(--soft);font-size:15px}
+.tc .ger{display:inline-block;margin:0 0 6px;padding:4px 12px;border-radius:8px;background:var(--y);color:#0c1631;font:800 15px/1.1 "Barlow Condensed";text-transform:uppercase;letter-spacing:.04em}.tc .ger.pk{background:var(--pk);color:#fff}
 .tc .pl{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:var(--g);color:var(--y);font:700 13px Barlow;text-transform:uppercase;letter-spacing:.03em}
 .tc.vice{border-left-color:#9aa6bf}.tc.mk{border-left-color:var(--g2)}.tc.fem{border-left-color:var(--pk)}
 .tsum{margin:0 0 14px;font:700 18px Barlow;color:var(--soft)}
@@ -220,9 +221,12 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 (()=>{
  const C='campeao',V='vice',M='marco',F='fem';
  const T={
-  2026:[[F,'Copa Rei Falcão das Escolinhas (II edição)','Futsal · Sub-11 · As Brabas do MEC','Campeãs'],
-        [V,'Campeonato FAFS7','Fut 7 · Sub-10','Vice-campeão'],
-        [M,'Taça Brasil de Futsal','Sub-12 · Chapecó–SC · primeira participação','Quartas de final']],
+  2026:[[C,'Barezinho – Série Prata','Campeonato Amazonense de Futebol de Campo','Campeão','Geração 2016'],
+        [F,'Copa Rei Falcão das Escolinhas (II edição)','Futsal · Sub-11','Campeãs','As Brabas do MEC'],
+        [V,'Campeonato Amazonense de Fut 7','Fut 7 · Sub-10','Vice-campeão','Geração 2016'],
+        [V,'Copa Mumu de Fut 7','Fut 7','Vice-campeão','Geração 2016'],
+        [V,'IberCup – Série Prata','','Vice-campeão','Geração 2016'],
+        [M,'Taça Brasil de Futsal','Sub-12 · Chapecó–SC · primeira participação','Quartas de final','Geração 2014']],
   2025:[],
   2024:[[C,'Iberleague Amazonas – Série Ouro','Sub-10','Campeão'],
         [C,'Copa Carlos Barbosa','Sub-10','Bicampeão'],
@@ -252,7 +256,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
   tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.y===y));
   const a=T[y],n=a.filter(x=>x[0]===C||x[0]===F).length;
   sum.textContent=n?`${y}: ${n} ${n>1?'títulos':'título'}`:'';
-  list.innerHTML=a.length?a.map(([k,t,d,p])=>`<article class="tc ${k==='vice'?'vice':k==='marco'?'mk':k==='fem'?'fem':''}"><span class="ic" aria-hidden="true">${IC[k]}</span><div><h3>${t}</h3>${d?`<p>${d}</p>`:''}<span class="pl">${p}</span></div></article>`).join(''):`<div class="tempty">Os títulos de ${y} serão adicionados em breve.</div>`;
+  list.innerHTML=a.length?a.map(([k,t,d,p,g])=>`<article class="tc ${k==='vice'?'vice':k==='marco'?'mk':k==='fem'?'fem':''}"><span class="ic" aria-hidden="true">${IC[k]}</span><div>${g?`<span class="ger${k==='fem'?' pk':''}">${g}</span>`:''}<h3>${t}</h3>${d?`<p>${d}</p>`:''}<span class="pl">${p}</span></div></article>`).join(''):`<div class="tempty">Os títulos de ${y} serão adicionados em breve.</div>`;
  }
  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.y)});
  show('2026');
