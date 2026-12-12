@@ -605,6 +605,33 @@ document.querySelectorAll('.vbox').forEach(b=>{const v=b.querySelector('video');
 @media(max-width:760px){.foot .wrap{grid-template-columns:1fr}}
 </style>
 <style>
+.filia{padding-block:clamp(36px,5vw,56px)}
+.filia .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:20px}
+.fg h3{margin:0 0 10px;font:700 15px Barlow;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+.fg .ls{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fb{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 12px;display:grid;justify-items:center;gap:8px;text-align:center}
+.fb img{height:96px;width:auto;max-width:100%;object-fit:contain}
+.fb span{font:600 14px/1.25 Barlow;color:#1b2440}
+@media(max-width:760px){.filia .row{grid-template-columns:1fr}}
+</style>
+<section class="band filia" id="filiacoes">
+  <div class="wrap">
+    <div class="lead">Vínculos oficiais</div>
+    <h2>Um clube registrado e filiado</h2>
+    <p>O MEC é vinculado às entidades oficiais do futebol e do futsal, no Amazonas e no Brasil.</p>
+    <div class="row">
+      <div class="fg"><h3>Futebol de campo</h3><div class="ls">
+        <div class="fb"><img src="logos/faf.png" alt="FAF – Federação Amazonense de Futebol"><span>Federação Amazonense de Futebol</span></div>
+        <div class="fb"><img src="logos/cbf.png" alt="CBF – Confederação Brasileira de Futebol"><span>Confederação Brasileira de Futebol</span></div>
+      </div></div>
+      <div class="fg"><h3>Futsal</h3><div class="ls">
+        <div class="fb"><img src="logos/fafs.png" alt="FAFS – Federação Amazonense de Futebol de Salão"><span>Federação Amazonense de Futebol de Salão</span></div>
+        <div class="fb"><img src="logos/cbfs.png" alt="CBFS – Confederação Brasileira de Futebol de Salão"><span>Confederação Brasileira de Futsal</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<style>
 .contato .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .cf{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
 .cf label{display:grid;gap:6px;font-weight:600;font-size:16px}
